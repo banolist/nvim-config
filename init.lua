@@ -11,24 +11,4 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
-require('lazy').setup {
-  require 'plugins.neotree',
-  require 'plugins.colortheme',
-  require 'plugins.treesitter',
-  require 'plugins.telescope',
-  require 'plugins.lsp',
-  require 'plugins.autocompletion',
-  require 'plugins.autoformatting',
-  require 'plugins.alpha',
-  require 'plugins.gitsigns',
-  require 'plugins.blankline',
-  require 'plugins.bufferline',
-  require 'plugins.lualine',
-  require 'plugins.sessionmanager',
-  require 'plugins.misc',
-  require 'plugins.typescript-tools',
-  require 'plugins.copilot',
-  require 'plugins.noice',
-  require 'plugins.debug',
-  require 'plugins.toggleterm',
-}
+require('lazy').setup { { import = 'plugins' } }

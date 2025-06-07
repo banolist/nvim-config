@@ -1,7 +1,7 @@
 return { -- Autocompletion
   'saghen/blink.cmp',
   event = 'VimEnter',
-  version = '1.*',
+  version = '1.2*',
   dependencies = {
     -- Snippet Engine
     {
@@ -48,32 +48,36 @@ return { -- Autocompletion
       -- 'super-tab' for tab to accept
       -- 'enter' for enter to accept
       -- 'none' for no mappings
-      --
-      -- For an understanding of why the 'default' preset is recommended,
+      -- -- For an understanding of why the 'default' preset is recommended,
       -- you will need to read `:help ins-completion`
-      --
-      -- No, but seriously. Please read `:help ins-completion`, it is really good!
-      --
-      -- All presets have the following mappings:
+      -- -- All presets have the following mappings:
       -- <tab>/<s-tab>: move to right/left of your snippet expansion
       -- <c-space>: Open menu or open docs if already open
       -- <c-n>/<c-p> or <up>/<down>: Select next/previous item
       -- <c-e>: Hide menu
       -- <c-k>: Toggle signature help
-      --
       -- See :h blink-cmp-config-keymap for defining your own keymap
       preset = 'default',
-      -- ['<C-k>'] = { 'select_prev', 'fallback' },
-      -- ['<C-j>'] = { 'select_next', 'fallback' },
-      ['<Tab>'] = { 'accept', 'fallback' },
-      [';'] = {
-        function(cmp)
-          if cmp.is_visible() then
-            cmp.accept()
-          end
-          vim.api.nvim_feedkeys(';', 'n', false)
-        end,
-      },
+      -- ['<Tab>'] = { 'accept', 'fallback' },
+      -- -- If completion hasn't been triggered yet, insert the first suggestion; if it has, cycle to the next suggestion.
+      -- ['<Tab>'] = {
+      --   function(cmp)
+      --     local has_words_before = function()
+      --       local col = vim.api.nvim_win_get_cursor(0)[2]
+      --       if col == 0 then
+      --         return false
+      --       end
+      --       local line = vim.api.nvim_get_current_line()
+      --       return line:sub(col, col):match '%s' == nil
+      --     end
+      --     if has_words_before() then
+      --       return cmp.insert_next()
+      --     end
+      --   end,
+      --   'fallback',
+      -- },
+      -- -- Navigate to the previous suggestion or cancel completion if currently on the first one.
+      -- ['<S-Tab>'] = { 'insert_prev' },
       -- ['.'] = {
       --   function(cmp)
       --     if cmp.is_visible() then
@@ -85,6 +89,7 @@ return { -- Autocompletion
       --
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
+      ghost_text = { enabled = true },
     },
 
     appearance = {
@@ -130,6 +135,9 @@ return { -- Autocompletion
             timeout_ms = 400,
           },
         },
+        -- ghost_text ={
+        --   enabled = true
+        -- }
       },
       menu = {
         draw = {
@@ -346,6 +354,5 @@ return { -- Autocompletion
 
     -- Shows a signature help window while you type arguments for a function
     signature = { enabled = true },
-    -- ghost_text = { enabled = true },
   },
 }
