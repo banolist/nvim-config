@@ -20,9 +20,6 @@ return {
     'tpope/vim-rhubarb',
   },
   {
-    'gpanders/nvim-parinfer',
-  },
-  {
     -- Autoclose parentheses, brackets, quotes, etc.
     'windwp/nvim-autopairs',
     event = 'InsertEnter',
