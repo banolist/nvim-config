@@ -20,14 +20,13 @@ return { -- Highlight, edit, and navigate code
       'javascript',
       'rust',
       'yaml',
-      'glsl',
       'json',
       'json5',
       'css',
       'csv',
       'dockerfile',
+      'gotmpl',
     },
-    -- Autoinstall languages that are not installed
     auto_install = true,
     highlight = {
       enable = true,
@@ -35,9 +34,35 @@ return { -- Highlight, edit, and navigate code
       --  If you are experiencing weird indenting issues, add the language to
       --  the list of additional_vim_regex_highlighting and disabled languages for indent.
       additional_vim_regex_highlighting = { 'ruby' },
+      disable = function(lang, buf)
+        local max_filesize = 100 * 1024 -- 100KB
+        local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
+        if ok and stats and stats.size > max_filesize then
+          return true
+        end
+      end,
     },
     indent = { enable = true, disable = { 'ruby' } },
+    autotag = {
+      enable = true,
+    },
   },
+  config = function(_, opts)
+    require('nvim-treesitter.configs').setup(opts)
+
+    --  helm dialect
+    local parser_config = require('nvim-treesitter.parsers').get_parser_configs()
+    parser_config.helm = {
+      install_info = {
+        url = 'https://github.com/ngalaiko/tree-sitter-go-template',
+        files = { 'src/parser.c', 'src/scanner.c' },
+        branch = 'main',
+        generate_requires_npm = false,
+        requires_generate_from_grammar = false,
+      },
+      filetype = 'helm',
+    }
+  end,
   -- There are additional nvim-treesitter modules that you can use to interact
   -- with nvim-treesitter. You should go explore a few and see what interests you:
   --

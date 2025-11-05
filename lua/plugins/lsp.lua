@@ -307,12 +307,68 @@ return {
             -- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
             -- diagnostics = { disable = { 'missing-fields' } },
             runtime = { version = 'LuaJIT' },
+            diagnostics = { -- ← Fixed: was "wdiagnostics"
+              globals = { 'vim' }, -- ← Now correctly declares 'vim' as a global
+            },
             workspace = {
               checkThirdParty = false,
               library = {
                 '${3rd}/luv/library',
                 unpack(vim.api.nvim_get_runtime_file('', true)),
               },
+              globals = { 'vim' },
+            },
+          },
+        },
+      },
+      yamlls = {
+        settings = {
+          yaml = {
+            schemas = {
+              ['https://json.schemastore.org/helmfile.json'] = 'helmfile.yaml',
+              ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.28.0-standalone-strict/all.json'] = {
+                '*/templates/*.yaml',
+                '*.yaml',
+                '*.yml',
+              },
+              ['https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/v1.28.0-standalone-strict/_definitions.json'] = 'values.yaml',
+            },
+            -- Специальные теги для Helm шаблонов
+            customTags = {
+              '!include scalar',
+              '!ref scalar',
+              '!tpl scalar',
+              '!golang_map_scalar scalar',
+            },
+            format = {
+              enable = true,
+            },
+            validate = true,
+            completion = true,
+            hover = true,
+          },
+        },
+        filetypes = { 'yaml', 'yaml.helm' },
+        root_dir = function(fname)
+          return require('lspconfig.util').root_pattern('Chart.yaml', '.git')(fname) or vim.fn.getcwd()
+        end,
+      },
+      -- Helm Language Server для Helm-специфичных функций
+      helm_ls = {
+        filetypes = { 'yaml', 'yaml.helm' },
+        root_dir = function(fname)
+          return require('lspconfig.util').root_pattern('Chart.yaml', '.git')(fname) or vim.fn.getcwd()
+        end,
+        settings = {
+          helm = {
+            lint = {
+              enable = true,
+            },
+            completion = {
+              enable = true,
+            },
+            hover = {
+              enable = true,
             },
           },
         },

@@ -52,3 +52,24 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = group,
   pattern = '*',
 })
+
+vim.opt.shell = 'zsh -i'
+
+vim.opt.foldmethod = 'expr'
+vim.opt.foldexpr = 'nvim_treesitter#foldexpr()'
+vim.opt.foldlevel = 99
+
+-- helm filetype detection
+vim.filetype.add {
+  pattern = {
+    ['.*/templates/.*%.tpl$'] = 'helm',
+    ['.*/templates/.*%.ya?ml$'] = 'helm',
+    ['.*/templates/.*%.yaml$'] = 'helm',
+    ['.*/templates/.*%.yml$'] = 'helm',
+    ['.*Chart%.yaml$'] = 'helm',
+    ['values%.yaml$'] = 'helm',
+    ['values%.yml$'] = 'helm',
+    ['values-.*%.yaml$'] = 'helm',
+    ['values-.*%.yml$'] = 'helm',
+  },
+}

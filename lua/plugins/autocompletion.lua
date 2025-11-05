@@ -3,38 +3,7 @@ return { -- Autocompletion
   event = 'VimEnter',
   version = '1.*',
   dependencies = {
-    {
-      'milanglacier/minuet-ai.nvim',
-      config = function()
-        require('minuet').setup {
-          blink = {
-            enable_auto_complete = true,
-          },
-          provider = 'openai_compatible',
-          n_completions = 2,
-          request_timeout = 2.5,
-          throttle = 1500, -- Increase to reduce costs and avoid rate limits
-          debounce = 600, -- Increase to reduce costs and avoid rate limits
-          provider_options = {
-            openai_compatible = {
-              api_key = 'OPENROUTER_API_KEY',
-              end_point = 'https://openrouter.ai/api/v1/chat/completions',
-              model = 'deepseek/deepseek-chat-v3-0324',
-              name = 'Openrouter',
-              optional = {
-                max_tokens = 56,
-                top_p = 0.9,
-                provider = {
-                  -- Prioritize throughput for faster completion
-                  sort = 'throughput',
-                },
-              },
-            },
-          },
-        }
-      end,
-    },
-
+    'milanglacier/minuet-ai.nvim',
     -- Snippet Engine
     {
       'L3MON4D3/LuaSnip',
@@ -163,9 +132,6 @@ return { -- Autocompletion
               timeout_ms = 400,
             },
           },
-          -- ghost_text ={
-          --   enabled = true
-          -- }
         },
         menu = {
           draw = {
@@ -200,10 +166,13 @@ return { -- Autocompletion
             },
           },
         },
+        ghost_text = {
+          enabled = true,
+        },
       },
 
       sources = {
-        default = { 'lsp', 'path', 'snippets', 'lazydev', 'ripgrep', 'buffer', 'minuet' },
+        default = { 'lsp', 'path', 'buffer', 'snippets', 'lazydev', 'ripgrep', 'minuet' },
         providers = {
           lazydev = { module = 'lazydev.integrations.blink', score_offset = 50 },
           ripgrep = {
@@ -365,6 +334,7 @@ return { -- Autocompletion
         keymap = { preset = 'default' },
         completion = {
           trigger = {
+            prefetch_on_insert = false, -- for minuet (Recommended to avoid unnecessary request)
             show_on_blocked_trigger_characters = {},
             show_on_x_blocked_trigger_characters = {},
           },

@@ -1,7 +1,16 @@
 return {
   'pmizio/typescript-tools.nvim',
-  dependencies = { 'nvim-lua/plenary.nvim', 'neovim/nvim-lspconfig' },
+  dependencies = {
+    'nvim-lua/plenary.nvim',
+    'neovim/nvim-lspconfig',
+    {
+      'lbrayner/vim-rzip', -- URL GitHub репозитория
+      lazy = false, -- Загружать при старте (плагин требует ранней инициализации)
+      dependencies = { 'nvim-lua/plenary.nvim' }, -- Если требуется (для neovim)
+    },
+  },
   opts = {
+    filetypes = { 'typescript', 'javascript', 'typescriptreact', 'javascriptreact', 'mdx' },
     settings = {
       -- spawn additional tsserver instance to calculate diagnostics on it
       separate_diagnostic_server = true,
@@ -17,13 +26,17 @@ return {
       tsserver_path = nil,
       -- specify a list of plugins to load by tsserver, e.g., for support `styled-components`
       -- (see 💅 `styled-components` support section)
-      tsserver_plugins = {},
+      tsserver_plugins = {
+        '@yarnpkg/plugin-typescript',
+      },
       -- this value is passed to: https://nodejs.org/api/cli.html#--max-old-space-sizesize-in-megabytes
       -- memory limit in megabytes or "auto"(basically no limit)
       tsserver_max_memory = 'auto',
       -- described below
       tsserver_format_options = {},
-      tsserver_file_preferences = {},
+      tsserver_file_preferences = {
+        includePackageJsonAutoImports = 'on',
+      },
       -- locale of all tsserver messages, supported locales you can find here:
       -- https://github.com/microsoft/TypeScript/blob/3c221fc086be52b19801f6e8d82596d04607ede6/src/compiler/utilitiesPublic.ts#L620
       tsserver_locale = 'ru',

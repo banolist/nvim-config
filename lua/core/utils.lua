@@ -30,3 +30,23 @@ end
 
 -- Настройка горячей клавиши (например <leader>e)
 vim.keymap.set('n', '<leader>e', CopyErrorUnderCursor, { desc = 'Copy error under cursor' })
+
+-- Helm helper commands
+vim.api.nvim_create_user_command('HelmLint', function()
+  local chart_path = vim.fn.expand '%:h:h'
+  vim.cmd('!helm lint ' .. chart_path)
+end, { desc = 'Lint Helm chart' })
+
+vim.api.nvim_create_user_command('HelmTemplate', function()
+  local chart_path = vim.fn.expand '%:h:h'
+  vim.cmd('!helm template ' .. chart_path .. ' --debug')
+end, { desc = 'Template Helm chart' })
+
+vim.api.nvim_create_user_command('HelmTemplateCurrent', function()
+  local current_file = vim.fn.expand '%'
+  local chart_dir = vim.fn.fnamemodify(current_file, ':h:h')
+  vim.cmd 'vertical new'
+  vim.cmd 'setlocal buftype=nofile bufhidden=wipe noswapfile'
+  vim.cmd('read !helm template --debug ' .. chart_dir .. ' -f ' .. current_file)
+  vim.cmd 'set filetype=yaml'
+end, { desc = 'Template current Helm values file' })

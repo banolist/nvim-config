@@ -1,5 +1,12 @@
 return {
   {
+    'sindrets/diffview.nvim',
+    opts = {},
+  },
+  {
+    'nvim-lua/plenary.nvim',
+  },
+  {
     -- Hints keybinds
     'folke/which-key.nvim',
   },
@@ -18,6 +25,10 @@ return {
   {
     -- GitHub integration for vim-fugitive
     'tpope/vim-rhubarb',
+  },
+  {
+    -- multicursor
+    'mg979/vim-visual-multi',
   },
   {
     -- Autoclose parentheses, brackets, quotes, etc.
@@ -40,4 +51,24 @@ return {
       require('colorizer').setup()
     end,
   },
+  -- {
+  --   'iamcco/markdown-preview.nvim',
+  --   cmd = { 'MarkdownPreviewToggle', 'MarkdownPreview', 'MarkdownPreviewStop' },
+  --   build = 'cd app && yarn install',
+  --   init = function()
+  --     vim.g.mkdp_filetypes = { 'markdown' }
+  --   end,
+  --   ft = { 'markdown' },
+  -- },
+  {
+    'toppair/peek.nvim',
+    event = { 'VeryLazy' },
+    build = 'deno task --quiet build:fast',
+    config = function()
+      require('peek').setup()
+      vim.api.nvim_create_user_command('PeekOpen', require('peek').open, {})
+      vim.api.nvim_create_user_command('PeekClose', require('peek').close, {})
+    end,
+  },
+  'meain/vim-jsontogo',
 }
