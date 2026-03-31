@@ -20,6 +20,7 @@ return {
     event = 'VimEnter',
     version = '1.*',
     dependencies = {
+      'Kaiser-Yang/blink-cmp-avante',
       'L3MON4D3/LuaSnip',
       'folke/lazydev.nvim',
       'mikavilpas/blink-ripgrep.nvim',
@@ -153,8 +154,16 @@ return {
         },
 
         sources = {
-          default = { 'lsp', 'path', 'buffer', 'snippets', 'lazydev', 'ripgrep' },
+          default = { 'avante', 'lsp', 'path', 'buffer', 'snippets', 'lazydev', 'ripgrep' },
           providers = {
+            avante = {
+              module = 'blink-cmp-avante',
+              name = 'Avante',
+              score_offset = 110,
+              opts = {
+                -- options for blink-cmp-avante
+              },
+            },
             lazydev = { module = 'lazydev.integrations.blink', score_offset = 50 },
             ripgrep = {
               module = 'blink-ripgrep',
@@ -349,12 +358,18 @@ return {
       --    https://github.com/rafamadriz/friendly-snippets
       {
         'rafamadriz/friendly-snippets',
-        config = function()
-          require('luasnip.loaders.from_vscode').lazy_load()
-          require('luasnip.loaders.from_vscode').lazy_load { paths = vim.fn.stdpath 'config' .. '/snippets/' }
-        end,
+        config = function() end,
       },
     },
     opts = {},
+    config = function(_, opts)
+      if opts then
+        require('luasnip').config.setup(opts)
+      end
+      vim.tbl_map(function(type)
+        require('luasnip.loaders.from_' .. type).lazy_load()
+      end, { 'vscode', 'snipmate', 'lua' })
+      require('luasnip.loaders.from_vscode').lazy_load { paths = vim.fn.stdpath 'config' .. '/snippets/' }
+    end,
   },
 }

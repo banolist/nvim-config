@@ -1,15 +1,6 @@
 return {
   -- preview image support
-  { '3rd/image.nvim', opts = {
-    integrations = {
-      html = {
-        enabled = true,
-      },
-      css = {
-        enabled = true,
-      },
-    },
-  } },
+
   {
     'sindrets/diffview.nvim',
     opts = {},

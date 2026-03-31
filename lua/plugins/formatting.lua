@@ -45,6 +45,9 @@ return { -- Autoformat
       typescript = { 'prettierd', 'prettier', stop_after_first = true },
       javascriptreact = { 'prettierd', 'prettier', stop_after_first = true },
       typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
+      graphql = { 'prettierd', 'prettier', stop_after_first = true },
+      graphqls = { 'prettierd', 'prettier', stop_after_first = true },
+      gql = { 'prettierd', 'prettier', stop_after_first = true },
     },
   },
 }

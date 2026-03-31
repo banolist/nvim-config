@@ -4,9 +4,9 @@ return {
     'nvim-lua/plenary.nvim',
     'neovim/nvim-lspconfig',
     {
-      'lbrayner/vim-rzip', -- URL GitHub репозитория
-      lazy = false, -- Загружать при старте (плагин требует ранней инициализации)
-      dependencies = { 'nvim-lua/plenary.nvim' }, -- Если требуется (для neovim)
+      'lbrayner/vim-rzip',
+      lazy = false,
+      dependencies = { 'nvim-lua/plenary.nvim' },
     },
   },
   opts = {

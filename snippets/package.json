@@ -17,6 +17,14 @@
           "typescript"
         ],
         "path": "./typescriptreact.json"
+      },
+      {
+        "language": [
+          "graphql",
+          "graphqls",
+          "gql"
+        ],
+        "path": "./graphql.json"
       }
     ]
   }

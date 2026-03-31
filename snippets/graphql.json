@@ -1,0 +1,78 @@
+{
+  "GraphQL Object Type": {
+    "prefix": "gqltype",
+    "body": [
+      "type ${1:Name} {",
+      "\t${2:id}: ID!",
+      "\t${3:name}: String!",
+      "}"
+    ],
+    "description": "GraphQL object type"
+  },
+  "GraphQL Input Type": {
+    "prefix": "gqlinput",
+    "body": [
+      "input ${1:Name} {",
+      "\t${2:name}: String!",
+      "}"
+    ],
+    "description": "GraphQL input type"
+  },
+  "GraphQL Query": {
+    "prefix": "gqlquery",
+    "body": [
+      "type Query {",
+      "\t${1:fieldName}(${2:args}): ${3:ReturnType}",
+      "}"
+    ],
+    "description": "GraphQL Query field"
+  },
+  "GraphQL Mutation": {
+    "prefix": "gqlmut",
+    "body": [
+      "type Mutation {",
+      "\t${1:fieldName}(${2:input}: ${3:InputType}!): ${4:ReturnType}!",
+      "}"
+    ],
+    "description": "GraphQL Mutation field"
+  },
+  "GraphQL Enum": {
+    "prefix": "gqlenum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:VALUE1}",
+      "\t${3:VALUE2}",
+      "}"
+    ],
+    "description": "GraphQL enum"
+  },
+  "GraphQL Scalar": {
+    "prefix": "gqlscalar",
+    "body": [
+      "scalar ${1:Name}"
+    ],
+    "description": "Custom GraphQL scalar"
+  },
+  "GraphQL Fragment": {
+    "prefix": "gqlfrag",
+    "body": [
+      "fragment ${1:name} on ${2:Type} {",
+      "\t${3:fields}",
+      "}"
+    ],
+    "description": "GraphQL fragment"
+  },
+  "Full Schema": {
+    "prefix": "gqlschema",
+    "body": [
+      "type Query {",
+      "\t# TODO",
+      "}",
+      "",
+      "type Mutation {",
+      "\t# TODO",
+      "}"
+    ],
+    "description": "Boilerplate GraphQL schema"
+  }
+}

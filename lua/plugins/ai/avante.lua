@@ -56,7 +56,7 @@ return {
         aihub = {
           __inherited_from = 'openai',
           endpoint = 'https://api.aifoundryhub.com/v1',
-          model = 'Qwen/qwen3-coder-480b-a35b-instruct',
+          model = 'qwen/qwen3-coder-480b-a35b-instruct',
           api_key_name = 'AI_HUB_API_KEY',
           support_previous_response_id = false,
           use_response_api = false,
@@ -71,6 +71,30 @@ return {
           endpoint = 'https://openrouter.ai/api/v1',
           api_key_name = 'OPENROUTER_API_KEY',
           model = 'deepseek/deepseek-r1',
+        },
+      },
+      acp_providers = {
+        ['qwen-cli'] = {
+          command = 'qwen',
+          args = { '--experimental-acp' },
+          env = {
+            NODE_NO_WARNINGS = '1',
+            GEMINI_API_KEY = os.getenv 'GEMINI_API_KEY',
+          },
+        },
+      },
+      shortcuts = {
+        {
+          name = 'refactor',
+          description = 'Refactor code with best practices',
+          details = 'Automatically refactor code to improve readability, maintainability, and follow best practices while preserving functionality',
+          prompt = 'Please refactor this code following best practices, improving readability and maintainability while preserving functionality.',
+        },
+        {
+          name = 'test',
+          description = 'Generate unit tests',
+          details = 'Create comprehensive unit tests covering edge cases, error scenarios, and various input conditions',
+          prompt = 'Please generate comprehensive unit tests for this code, covering edge cases and error scenarios.',
         },
       },
     },

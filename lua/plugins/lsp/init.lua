@@ -5,11 +5,31 @@ return {
     dependencies = {
       'mason-org/mason.nvim',
       'mason-org/mason-lspconfig.nvim',
+      'nvim-telescope/telescope.nvim',
 
       -- Useful status updates for LSP.
       { 'j-hui/fidget.nvim', opts = {} },
 
       'saghen/blink.cmp',
+    },
+    keys = {
+
+      -- Find references for the word under your cursor.
+      { 'grr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences' },
+      -- Jump to the implementation of the word under your cursor.
+      { 'gri', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation' },
+      -- Jump to the definition of the word under your cursor.
+      --  To jump back, press <C-t>.
+      { 'grd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition' },
+      --  Symbols are things like variables, functions, types, etc.
+      { 'gO', require('telescope.builtin').lsp_document_symbols, 'Open Document Symbols' },
+      -- Fuzzy find all the symbols in your current workspace.
+      --  Similar to document symbols, except searches over your entire project.
+      { 'gW', require('telescope.builtin').lsp_dynamic_workspace_symbols, 'Open Workspace Symbols' },
+      -- Jump to the type of the word under your cursor.
+      --  Useful when you're not sure what type a variable is and you want to see
+      --  the definition of its *type*, not where it was *defined*.
+      { 'grt', require('telescope.builtin').lsp_type_definitions, '[G]oto [T]ype Definition' },
     },
     opts = function()
       ---@class PluginLspOpts
@@ -88,7 +108,9 @@ return {
               },
             },
           },
+          -- stylua: ignore
           keys = {
+            { "<leader>cl", function() Snacks.picker.lsp_config() end, desc = "Lsp Info" },
             { 'grn', vim.lsp.buf.rename, '[R]e[n]ame' },
             -- Execute a code action, usually your cursor needs to be on top of an error
             -- or a suggestion from your LSP for this to activate.
@@ -153,14 +175,38 @@ return {
             diagnostics = {
               enable = true,
               experimental = {
-                enable = true,
+                enable = false,
+              },
+              disabled = {
+                'unresolved-proc-macro', -- медленно и часто шумно
+                'inactive-code', -- не нужно в активной разработке
               },
             },
             inlayHints = {
               typeHints = {
-                enable = true,
-                showReturnTypeHints = true,
+                enable = false,
+                showReturnTypeHints = false,
               },
+              parameterHints = { enable = false },
+              chainingHints = { enable = false },
+              maxLength = 30,
+            },
+            cargo = {
+              loadOutDirsFromCheck = true, -- кэширует build script output
+              runBuildScripts = true, -- нужно для proc macros, но можно false если их нет
+            },
+            procMacro = {
+              enable = true, -- включать только если используете proc macros
+              -- ⚠️ Отключите если не используете (например, без `tokio`, `serde`, `axum`)
+            },
+            -- Отключаем полные чеки при каждом сохранении
+            checkOnSave = {
+              enable = true, -- не проверять при каждом сохранении
+              -- command = 'check', -- если enable = true → лучше "check", не "clippy"
+            },
+            -- Инкрементальный анализ
+            experimental = {
+              procAttrMacros = true, -- улучшает работу с макросами
             },
           },
           tailwindcss = {
@@ -207,52 +253,52 @@ return {
               },
             },
           },
-          yamlls = {
-            settings = {
-              yaml = {
-                schemas = {
-                  ['https://json.schemastore.org/helmfile.json'] = 'helmfile.yaml',
-                  ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.28.0-standalone-strict/all.json'] = {
-                    '*/templates/*.yaml',
-                    '*.yaml',
-                    '*.yml',
-                  },
-                  ['https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/v1.28.0-standalone-strict/_definitions.json'] = 'values.yaml',
-                },
-                -- Специальные теги для Helm шаблонов
-                customTags = {
-                  '!include scalar',
-                  '!ref scalar',
-                  '!tpl scalar',
-                  '!golang_map_scalar scalar',
-                },
-                format = {
-                  enable = true,
-                },
-                validate = true,
-                completion = true,
-                hover = true,
-              },
-            },
-            filetypes = { 'yaml', 'yaml.helm' },
-          },
+          -- yamlls = {
+          --   settings = {
+          --     yaml = {
+          --       schemas = {
+          --         ['https://json.schemastore.org/helmfile.json'] = 'helmfile.yaml',
+          --         ['https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.28.0-standalone-strict/all.json'] = {
+          --           '*/templates/*.yaml',
+          --           '*.yaml',
+          --           '*.yml',
+          --         },
+          --         ['https://raw.githubusercontent.com/instrumenta/kubernetes-json-schema/master/v1.28.0-standalone-strict/_definitions.json'] = 'values.yaml',
+          --       },
+          --       -- Специальные теги для Helm шаблонов
+          --       customTags = {
+          --         '!include scalar',
+          --         '!ref scalar',
+          --         '!tpl scalar',
+          --         '!golang_map_scalar scalar',
+          --       },
+          --       format = {
+          --         enable = true,
+          --       },
+          --       validate = true,
+          --       completion = true,
+          --       hover = true,
+          --     },
+          --   },
+          --   filetypes = { 'yaml', 'yaml.helm' },
+          -- },
           -- Helm Language Server для Helm-специфичных функций
-          helm_ls = {
-            filetypes = { 'yaml', 'yaml.helm' },
-            settings = {
-              helm = {
-                lint = {
-                  enable = true,
-                },
-                completion = {
-                  enable = true,
-                },
-                hover = {
-                  enable = true,
-                },
-              },
-            },
-          },
+          -- helm_ls = {
+          --   filetypes = { 'yaml', 'yaml.helm' },
+          --   settings = {
+          --     helm = {
+          --       lint = {
+          --         enable = true,
+          --       },
+          --       completion = {
+          --         enable = true,
+          --       },
+          --       hover = {
+          --         enable = true,
+          --       },
+          --     },
+          --   },
+          -- },
         },
         -- you can do any additional lsp server setup here
         -- return true if you don't want this server to be setup with lspconfig

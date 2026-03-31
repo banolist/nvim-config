@@ -124,10 +124,38 @@ Snacks.toggle.indent():map("<leader>ug")
 Snacks.toggle.scroll():map("<leader>uS")
 Snacks.toggle.profiler():map("<leader>dpp")
 Snacks.toggle.profiler_highlights():map("<leader>dph")
+Snacks.toggle({
+  name = "Transparent Background",
+  set = function(value)
+    -- Получаем текущий фон Normal
+    local hl = vim.api.nvim_get_hl(0, { name = "Normal" })
+    local current_bg = hl.bg
 
-if vim.lsp.inlay_hint then
-  Snacks.toggle.inlay_hints():map("<leader>uh")
-end
+    if value then
+      -- Включить прозрачность
+      if vim.g._original_bg == nil then
+        vim.g._original_bg = current_bg or "NONE"
+      end
+      vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
+      -- Опционально: сделать прозрачными другие группы
+      vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "NONE" })
+      vim.api.nvim_set_hl(0, "NonText", { bg = "NONE" })
+      Snacks.notify.info("TransparentColor: ON")
+    else
+      -- Выключить прозрачность
+      local bg = vim.g._original_bg or current_bg or "NONE"
+      vim.api.nvim_set_hl(0, "Normal", { bg = bg })
+      -- Восстанавливаем стандартные цвета для других групп
+      vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = nil })
+      vim.api.nvim_set_hl(0, "NonText", { bg = nil })
+      Snacks.notify.info("TransparentColor: OFF")
+    end
+  end,
+  get = function()
+    local hl = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+    return hl.bg == nil or hl.bg == "NONE"
+  end,
+}):map("<leader>ut")
 
 -- lazygit
 if vim.fn.executable("lazygit") == 1 then

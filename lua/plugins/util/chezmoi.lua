@@ -119,6 +119,13 @@ return {
   {
     'folke/snacks.nvim',
     optional = true,
+    -- keys = {
+    --   {
+    --     '<leader>lg',
+    --     function() end,
+    --     desc = 'Lazygit',
+    --   },
+    -- },
     opts = function(_, opts)
       local chezmoi_entry = {
         icon = ' ',
