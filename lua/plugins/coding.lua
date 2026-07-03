@@ -292,7 +292,10 @@ return {
           },
         },
 
-        snippets = { preset = 'luasnip' },
+        -- Use blink's native snippet engine for VS Code JSON snippets.
+        -- It handles the replacement range itself and avoids the cursor offset
+        -- issue seen with the LuaSnip preset in this config.
+        snippets = { preset = 'default' },
 
         -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
         -- which automatically downloads a prebuilt binary when enabled.
@@ -315,7 +318,7 @@ return {
           keymap = { preset = 'default' },
           completion = {
             trigger = {
-              prefetch_on_insert = false, -- for minuet (Recommended to avoid unnecessary request)
+              -- prefetch_on_insert = false, -- for minuet (Recommended to avoid unnecessary request)
               show_on_blocked_trigger_characters = {},
               show_on_x_blocked_trigger_characters = {},
             },
