@@ -108,6 +108,7 @@ return {
               },
             },
           },
+          kotlin_lsp = { enabled = false }, -- managed by kotlin.nvim
           -- stylua: ignore
           keys = {
             { "<leader>cl", function() Snacks.picker.lsp_config() end, desc = "Lsp Info" },
@@ -468,6 +469,7 @@ return {
         'stylua',
         'gofumpt',
         'golines',
+        'kotlin-lsp',
       },
     },
     ---@param opts MasonSettings | {ensure_installed: string[]}
