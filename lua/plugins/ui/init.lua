@@ -120,14 +120,31 @@ return {
 
       local filename = {
         'filename',
-        file_status = true, -- displays file status (readonly status, modified status)
-        path = 0, -- 0 = just filename, 1 = relative path, 2 = absolute path
+        file_status = true,
+        path = 1,
+        shorten = true, -- Сокращает длинные пути: src/c/main.lua -> s/c/main.lua
+        symbols = {
+          modified = '  ', -- Символ для измененного файла
+          readonly = '  ', -- Символ для файла только для чтения
+          unnamed = ' [No Name] ', -- Для безымянных буферов
+        },
       }
-
       local hide_in_width = function()
         return vim.fn.winwidth(0) > 100
       end
-
+      local macro_recording = {
+        function()
+          local reg = vim.fn.reg_recording()
+          if reg ~= '' then
+            return 'REC @' .. reg
+          end
+          return ''
+        end,
+        color = { fg = '#ff5555', gui = 'bold' }, -- Красный жирный текст, чтобы сразу бросалось в глаза
+        cond = function()
+          return vim.fn.reg_recording() ~= '' -- Скрывать компонент, если запись не идет
+        end,
+      }
       local diagnostics = {
         'diagnostics',
         sources = { 'nvim_diagnostic' },
@@ -159,7 +176,7 @@ return {
           always_divide_middle = true,
         },
         sections = {
-          lualine_a = { mode },
+          lualine_a = { mode, macro_recording },
           lualine_b = { 'branch' },
           lualine_c = { filename },
           lualine_x = { diagnostics, diff, { 'encoding', cond = hide_in_width }, { 'filetype', cond = hide_in_width } },

@@ -4,6 +4,10 @@ return {
   {
     'sindrets/diffview.nvim',
     opts = {},
+    keys = {
+      { '<leader>gd', '<cmd>DiffviewOpen<cr>', desc = 'Git Diff' },
+      { '<leader>gq', '<cmd>DiffviewClose<cr>', desc = 'Git Diff Close' },
+    },
   },
   {
     'nvim-lua/plenary.nvim',

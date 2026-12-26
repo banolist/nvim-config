@@ -19,11 +19,11 @@ return { -- Autoformat
       -- have a well standardized coding style. You can add additional
       -- languages here or re-enable it for the disabled ones.
       local disable_filetypes = { c = true, cpp = true }
-      if disable_filetypes[vim.bo[bufnr].filetype] then
+      if disable_filetypes[vim.bo[bufnr].filetype] or vim.api.nvim_buf_get_name(bufnr):match '%.gradle%.kts$' then
         return nil
       else
         return {
-          timeout_ms = 500,
+          timeout_ms = 5000,
           lsp_format = 'fallback',
         }
       end
@@ -36,6 +36,7 @@ return { -- Autoformat
     formatters_by_ft = {
       lua = { 'stylua' },
       go = { 'gofumpt', 'golines' },
+      kotlin = { 'ktfmt' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --

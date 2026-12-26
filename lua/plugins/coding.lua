@@ -30,12 +30,25 @@ return {
     },
 
     opts = function()
+      local function accept_and_type(key)
+        return function(cmp)
+          return cmp.accept {
+            callback = function()
+              vim.api.nvim_feedkeys(key, 'm', false)
+            end,
+          }
+        end
+      end
+
       --- @module 'blink.cmp'
       --- @type blink.cmp.Config
       return {
         keymap = {
           -- See :h blink-cmp-config-keymap for defining your own keymap
           preset = 'default',
+          [';'] = { accept_and_type ';', 'fallback' },
+          [','] = { accept_and_type ',', 'fallback' },
+          ['('] = { accept_and_type '(', 'fallback' },
           -- ['<Tab>'] = { 'accept', 'fallback' },
           -- -- If completion hasn't been triggered yet, insert the first suggestion; if it has, cycle to the next suggestion.
           -- ['<Tab>'] = {
@@ -95,22 +108,11 @@ return {
             resolve_timeout_ms = 100,
             -- Experimental auto-brackets support
             auto_brackets = {
-              -- Whether to auto-insert brackets for functions
               enabled = true,
-              -- Default brackets to use for unknown languages
-              default_brackets = { '(', ')' },
-              -- Overrides the default blocked filetypes
-              override_brackets_for_filetypes = {},
-              -- Synchronously use the kind of the item to determine if brackets should be added
-              kind_resolution = {
-                enabled = true,
-                blocked_filetypes = { 'typescriptreact', 'javascriptreact', 'vue' },
-              },
-              -- Asynchronously use semantic token to determine if brackets should be added
+              kind_resolution = { enabled = false },
               semantic_token_resolution = {
                 enabled = true,
-                blocked_filetypes = { 'java' },
-                -- How long to wait for semantic tokens to return before assuming no brackets should be added
+                blocked_filetypes = {},
                 timeout_ms = 400,
               },
             },
@@ -154,7 +156,7 @@ return {
         },
 
         sources = {
-          default = { 'avante', 'lsp', 'path', 'buffer', 'snippets', 'lazydev', 'ripgrep' },
+          default = { 'avante', 'lsp', 'path', 'buffer', 'snippets', 'lazydev' },
           providers = {
             avante = {
               module = 'blink-cmp-avante',
@@ -292,10 +294,7 @@ return {
           },
         },
 
-        -- Use blink's native snippet engine for VS Code JSON snippets.
-        -- It handles the replacement range itself and avoids the cursor offset
-        -- issue seen with the LuaSnip preset in this config.
-        snippets = { preset = 'default' },
+        snippets = { preset = 'luasnip' },
 
         -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
         -- which automatically downloads a prebuilt binary when enabled.

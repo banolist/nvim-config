@@ -13,7 +13,7 @@ return {
     filetypes = { 'typescript', 'javascript', 'typescriptreact', 'javascriptreact', 'mdx' },
     settings = {
       -- spawn additional tsserver instance to calculate diagnostics on it
-      separate_diagnostic_server = true,
+      separate_diagnostic_server = false,
       -- "change"|"insert_leave" determine when the client asks the server about diagnostic
       publish_diagnostic_on = 'insert_leave',
       -- array of strings("fix_all"|"add_missing_imports"|"remove_unused"|
@@ -41,7 +41,7 @@ return {
       -- https://github.com/microsoft/TypeScript/blob/3c221fc086be52b19801f6e8d82596d04607ede6/src/compiler/utilitiesPublic.ts#L620
       tsserver_locale = 'ru',
       -- mirror of VSCode's `typescript.suggest.completeFunctionCalls`
-      complete_function_calls = true,
+      complete_function_calls = false,
       include_completions_with_insert_text = true,
       -- CodeLens
       -- WARNING: Experimental feature also in VSCode, because it might hit performance of server.

@@ -108,7 +108,15 @@ return {
               },
             },
           },
-          kotlin_lsp = { enabled = false }, -- managed by kotlin.nvim
+          eslint = { enabled = false },
+          tsgo = { enabled = false }, -- TypeScript 6 is handled by typescript-tools.nvim
+          dartls = { enabled = false }, -- managed by flutter-tools.nvim
+          kotlin_lsp = { enabled = false }, -- disabled while kmp-lsp is active; see plugins/kotlin.lua
+          kmp_lsp = {
+            cmd = { vim.fn.stdpath 'data' .. '/mason/bin/kmp-lsp' },
+            filetypes = { 'kotlin' },
+            root_markers = { 'settings.gradle.kts', 'settings.gradle', '.git' },
+          },
           -- stylua: ignore
           keys = {
             { "<leader>cl", function() Snacks.picker.lsp_config() end, desc = "Lsp Info" },
@@ -137,36 +145,42 @@ return {
             { 'grt', require('telescope.builtin').lsp_type_definitions, '[G]oto [T]ype Definition' },
           },
           gopls = {
-            staticcheck = true,
-            gofumpt = false,
-            completeUnimported = true,
-            codelenses = {
-              gc_details = false,
-              generate = true,
-              regenerate_cgo = true,
-              run_govulncheck = true,
-              test = true,
-              tidy = true,
-              upgrade_dependency = true,
-              vendor = true,
+            -- mason = false,
+            -- cmd = { vim.fn.expand('~/go/bin/gopls') },
+            settings = {
+              gopls = {
+                staticcheck = true,
+                gofumpt = false,
+                completeUnimported = true,
+                codelenses = {
+                  gc_details = false,
+                  generate = true,
+                  regenerate_cgo = true,
+                  run_govulncheck = true,
+                  test = true,
+                  tidy = true,
+                  upgrade_dependency = true,
+                  vendor = true,
+                },
+                hints = {
+                  assignVariableTypes = false,
+                  compositeLiteralFields = true,
+                  compositeLiteralTypes = true,
+                  constantValues = true,
+                  functionTypeParameters = true,
+                  parameterNames = true,
+                  rangeVariableTypes = true,
+                },
+                analyses = {
+                  fieldalignment = true,
+                  nilness = true,
+                  unusedparams = true,
+                  unusedwrite = true,
+                  useany = true,
+                },
+                usePlaceholders = false,
+              },
             },
-            hints = {
-              assignVariableTypes = true,
-              compositeLiteralFields = true,
-              compositeLiteralTypes = true,
-              constantValues = true,
-              functionTypeParameters = true,
-              parameterNames = true,
-              rangeVariableTypes = true,
-            },
-            analyses = {
-              fieldalignment = true,
-              nilness = true,
-              unusedparams = true,
-              unusedwrite = true,
-              useany = true,
-            },
-            usePlaceholders = true,
           },
           rust_analyzer = {
             assist = {
@@ -469,7 +483,7 @@ return {
         'stylua',
         'gofumpt',
         'golines',
-        'kotlin-lsp',
+        -- 'kotlin-lsp', -- re-enable with plugins/kotlin.lua after upstream issue #243 is fixed
       },
     },
     ---@param opts MasonSettings | {ensure_installed: string[]}
@@ -497,4 +511,5 @@ return {
     end,
   },
   require 'plugins.lsp.typescript-tools',
+  require 'plugins.lsp.flutter-tools',
 }
